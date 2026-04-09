@@ -5,174 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Para Dana 🌙</title>
     <style>
-        :root {
-            --beige: #f5f5dc;
-            --rosa: #ffc0cb;
-            --azul: #a2d2ff;
-        }
-
-        body, html {
-            margin: 0;
-            padding: 0;
-            height: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: 'Georgia', serif;
-            background: linear-gradient(135deg, var(--azul), var(--rosa));
-            overflow: hidden;
-        }
-
-        /* Contenedor de la carta */
-        .envelope-wrapper {
-            cursor: pointer;
-            transition: transform 0.3s ease;
-            position: relative;
-        }
-
-        .envelope-wrapper:hover {
-            transform: scale(1.05);
-        }
-
-        /* Sobre */
-        .envelope {
-            position: relative;
-            width: 200px;
-            height: 140px;
-            background-color: #e6dfcc;
-            border-bottom-left-radius: 5px;
-            border-bottom-right-radius: 5px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-        }
-
-        .envelope::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            z-index: 2;
-            border-top: 70px solid #dcd4bb;
-            border-left: 100px solid transparent;
-            border-right: 100px solid transparent;
-            transform-origin: top;
-            transition: transform 0.4s ease;
-        }
-
-        /* Corazón */
-        .heart {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 30px;
-            height: 30px;
-            background: #ff4d6d;
-            transform: translate(-50%, -50%) rotate(45deg);
-            z-index: 3;
-            transition: opacity 0.3s;
-        }
-
-        .heart::before, .heart::after {
-            content: "";
-            width: 30px;
-            height: 30px;
-            background: #ff4d6d;
-            border-radius: 50%;
-            position: absolute;
-        }
-
-        .heart::before { left: -15px; }
-        .heart::after { top: -15px; }
-
-        /* Modal / Ventana Emergente */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 90%;
-            max-width: 400px;
-            text-align: center;
-            z-index: 10;
-        }
-
-        /* Snoopy y Pastel */
-        .snoopy-container {
-            cursor: pointer;
-            animation: bounce 2s infinite;
-        }
-
-        .snoopy-img {
-            width: 250px;
-            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.2));
-        }
-
-        /* Mensaje Medieval */
-        #medieval-letter {
-            display: none;
-            background-color: var(--beige);
-            padding: 30px;
-            border-radius: 5px;
-            box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
-            background-image: radial-gradient(#d4c5a1 1px, transparent 1px);
-            background-size: 20px 20px;
-            border: 2px solid #d4c5a1;
-            margin-top: 20px;
-            max-height: 300px;
-            overflow-y: auto;
-            color: #4a3728;
-            line-height: 1.6;
-            text-align: left;
-            position: relative;
-        }
-
+        :root { --beige: #f5f5dc; --rosa: #ffc0cb; --azul: #a2d2ff; }
+        body, html { margin: 0; padding: 0; height: 100%; display: flex; justify-content: center; align-items: center; font-family: 'Georgia', serif; background: linear-gradient(135deg, var(--azul), var(--rosa)); overflow: hidden; }
+        .envelope-wrapper { cursor: pointer; transition: transform 0.3s ease; position: relative; }
+        .envelope { position: relative; width: 200px; height: 140px; background-color: #e6dfcc; border-bottom-left-radius: 5px; border-bottom-right-radius: 5px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .envelope::before { content: ""; position: absolute; top: 0; z-index: 2; border-top: 70px solid #dcd4bb; border-left: 100px solid transparent; border-right: 100px solid transparent; transform-origin: top; transition: transform 0.4s ease; }
+        .heart { position: absolute; top: 50%; left: 50%; width: 30px; height: 30px; background: #ff4d6d; transform: translate(-50%, -50%) rotate(45deg); z-index: 3; }
+        .heart::before, .heart::after { content: ""; width: 30px; height: 30px; background: #ff4d6d; border-radius: 50%; position: absolute; }
+        .heart::before { left: -15px; } .heart::after { top: -15px; }
+        .modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; max-width: 400px; text-align: center; z-index: 10; }
+        .snoopy-container { cursor: pointer; animation: bounce 2s infinite; }
+        .snoopy-img { width: 200px; filter: drop-shadow(0 5px 15px rgba(0,0,0,0.2)); background: white; border-radius: 50%; padding: 10px; }
+        #medieval-letter { display: none; background-color: var(--beige); padding: 30px; border-radius: 5px; box-shadow: 5px 5px 15px rgba(0,0,0,0.3); border: 2px solid #d4c5a1; margin-top: 20px; max-height: 300px; overflow-y: auto; color: #4a3728; text-align: left; }
         .active { display: block !important; }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
     </style>
 </head>
 <body>
-
     <div class="envelope-wrapper" id="envelopeBtn">
-        <div class="envelope">
-            <div class="heart"></div>
-        </div>
+        <div class="envelope"><div class="heart"></div></div>
     </div>
-
     <div class="modal" id="modal">
         <div class="snoopy-container" id="snoopyBtn">
-            <img src="https://i.pinimg.com/originals/82/01/70/820170068a0a03798950d6899450493b.png" alt="Snoopy con Pastel" class="snoopy-img">
-            <p style="color: white; font-weight: bold; text-shadow: 1px 1px 5px rgba(0,0,0,0.5);">¡Toca el pastel!</p>
+            <img src="https://upload.wikimedia.org/wikipedia/en/5/53/Snoopy_Peanuts.png" alt="Snoopy" class="snoopy-img">
+            <p style="color: white; font-weight: bold; text-shadow: 1px 1px 5px rgba(0,0,0,0.5);">¡Toca a Snoopy para tu pastel!</p>
         </div>
-
         <div id="medieval-letter">
             <p><strong>Feliz cumpleaños Dana!</strong>,</p>
-            <p>Quería decirte que eres una persona muy especial y que espero que cumplas todas la metas que te propongas porque se que las puedes alcanzar, se que hay días en dónde todo se vuelve muy difícil pero recuerda que si te esfuerzas lo suficiente puedes lograr grandes cosas.</p>
-            <p>También quiero decirte que no dejes de ser esa persona tan amable, resiliente, disciplinada y maravillosa que has sido hasta ahora. Espero logremos vernos un día de estos y te quiero muchooo, te deseo un excelente día y que la pases super jsjsjs</p>
+            <p>Quería decirte que eres una persona muy especial y que espero que cumplas todas la metas que te propongas porque se que las puedes alcanzar... [el resto de tu mensaje]</p>
             <p>Atte: <strong>Pau</strong>, <br>🌙</p>
         </div>
     </div>
-
     <script>
         const envelopeBtn = document.getElementById('envelopeBtn');
         const modal = document.getElementById('modal');
         const snoopyBtn = document.getElementById('snoopyBtn');
         const letter = document.getElementById('medieval-letter');
-
-        // Al hacer click en el sobre
-        envelopeBtn.addEventListener('click', () => {
-            envelopeBtn.style.display = 'none';
-            modal.classList.add('active');
-        });
-
-        // Al hacer click en Snoopy/Pastel
-        snoopyBtn.addEventListener('click', () => {
-            letter.classList.add('active');
-            snoopyBtn.style.transform = 'scale(0.8)';
-            snoopyBtn.style.transition = '0.5s';
-        });
+        envelopeBtn.addEventListener('click', () => { envelopeBtn.style.display = 'none'; modal.classList.add('active'); });
+        snoopyBtn.addEventListener('click', () => { letter.classList.add('active'); });
     </script>
 </body>
 </html>
